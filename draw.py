@@ -572,9 +572,16 @@ ALSO = [
     (30, "ANTONELLI can match Hamilton's 11 wins", "F1"),
 ]
 
-# Region counts, summing to 30 (verified in render()).
-REGIONS = [("ASIA", 10), ("NORTH AMERICA", 5), ("MIDDLE EAST", 5),
-           ("EUROPE", 3), ("AFRICA", 2), ("SPORTS", 5)]
+# Region counts, summing to 30 (verified in render()). Honest partition,
+# one bucket per story (sports bucketed by topic, not geography):
+# ASIA 9 = 1,11,12,14,16,17,18,19,29; NORTH AMERICA 7 = 2,3,6,8,10,26,28;
+# MIDDLE EAST 3 = 7,9,15; EUROPE 1 = 13 (5 is in SPORTS); AFRICA 2 = 23,25;
+# SPORTS 5 = 4,5,20,22,30; LATAM 1 = 27; GLOBAL 2 = 21,24.
+# Continents spanned: Asia, North America, South America (27), Europe,
+# Africa = 5 (no Oceania story on the page).
+REGIONS = [("ASIA", 9), ("NORTH AMERICA", 7), ("MIDDLE EAST", 3),
+           ("EUROPE", 1), ("AFRICA", 2), ("SPORTS", 5), ("LATAM", 1),
+           ("GLOBAL", 2)]
 
 # Stat bar: 6 verified figures (dossier N-D5-4). Captions must fit
 # one cell (checked in render()).
@@ -728,7 +735,7 @@ def render():
     d.rectangle([x0, 10, x1, 118], fill=NAVY)
     REG.put(d, "mast", (x0 + 14, 16), "THE WORLD IN ONE DAY",
             sans_b(19), GOLD)
-    right = "30 STORIES · 6 CONTINENTS · ALL TIMES UTC"
+    right = "30 STORIES · 5 CONTINENTS · ALL TIMES UTC"
     tw = d.textlength(right, font=sans_b(14))
     REG.put(d, "mast", (x1 - 14 - tw, 18), right, sans_b(14), GOLD)
     REG.put(d, "mast", (x0 + 14, 36), "Saturday 5 December 2026",
